@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "SurveyWine.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "icon_alert.png",
+          "path": "icon_alert.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_compare.png",
+          "path": "icon_compare.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_dataset.png",
+          "path": "icon_dataset.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_favourable.png",
+          "path": "icon_favourable.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_highest.png",
+          "path": "icon_highest.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_lowest.png",
+          "path": "icon_lowest.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_respondents.png",
+          "path": "icon_respondents.png",
+          "type": "Image"
+        },
+        {
+          "name": "icon_strong.png",
+          "path": "icon_strong.png",
+          "type": "Image"
+        },
+        {
+          "name": "model_survey.png",
+          "path": "model_survey.png",
+          "type": "Image"
+        },
+        {
+          "name": "SurveyWine.json",
+          "path": "SurveyWine.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

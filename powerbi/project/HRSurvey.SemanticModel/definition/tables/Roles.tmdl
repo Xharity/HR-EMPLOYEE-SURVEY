@@ -1,0 +1,33 @@
+table Roles
+	lineageTag: bcf78b76-952b-4a97-8c11-c86d06a502f7
+
+	column Role
+		dataType: string
+		lineageTag: e5ad3434-c0d3-45a6-8f7e-f32b0bcacf4b
+		summarizeBy: none
+		sourceColumn: Role
+		sortByColumn: 'Role Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Role Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f7395cb4-b939-41d6-aca2-f6df4650118f
+		summarizeBy: none
+		sourceColumn: Role Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Roles = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Role = text, Role Order = Int64.Type],
+				        {{"Director", 1}, {"Manager", 2}, {"Supervisor", 3}, {"Staff", 4}, {"Role not given", 5}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

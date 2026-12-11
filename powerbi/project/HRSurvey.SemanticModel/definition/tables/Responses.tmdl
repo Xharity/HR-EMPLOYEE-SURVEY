@@ -1,0 +1,58 @@
+table Responses
+	lineageTag: 45584d76-8398-489f-b3de-cad1995b7874
+
+	column Response
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bcf7503c-2da3-42d0-aa62-98a1afd018d4
+		summarizeBy: none
+		sourceColumn: Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Response Text'
+		dataType: string
+		lineageTag: 01e1a6ed-09ea-4fdb-9c51-08a6eddda24e
+		summarizeBy: none
+		sourceColumn: Response Text
+		sortByColumn: Response
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sentiment
+		dataType: string
+		lineageTag: 99dbd6ef-0906-4699-96c2-1a1d6ae1f61a
+		summarizeBy: none
+		sourceColumn: Sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Answered'
+		dataType: boolean
+		lineageTag: 7a946596-f5f3-4501-826c-411e6636ea79
+		summarizeBy: none
+		sourceColumn: Is Answered
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Favourable'
+		dataType: boolean
+		lineageTag: 40df07f6-3d02-4336-8b80-245d5b166056
+		summarizeBy: none
+		sourceColumn: Is Favourable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Responses = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Response = Int64.Type, Response Text = text, Sentiment = text, Is Answered = logical, Is Favourable = logical],
+				        {{0, "Not Applicable", "Not applicable", false, false}, {1, "Strongly Disagree", "Unfavourable", true, false},
+				         {2, "Disagree", "Unfavourable", true, false}, {3, "Agree", "Favourable", true, true}, {4, "Strongly Agree", "Favourable", true, true}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

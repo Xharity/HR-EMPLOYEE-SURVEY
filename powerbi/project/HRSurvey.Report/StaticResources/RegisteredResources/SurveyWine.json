@@ -1,0 +1,101 @@
+{
+  "name": "SurveyWine.json",
+  "dataColors": [
+    "#7A1E48",
+    "#D9A0B8",
+    "#5F5A66",
+    "#BDB7C0",
+    "#9B3F68",
+    "#F3D3E0"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#22202A",
+  "tableAccent": "#7A1E48",
+  "textClasses": {
+    "label": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#22202A",
+      "fontSize": 12
+    },
+    "title": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#22202A",
+      "fontSize": 16
+    },
+    "callout": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#7A1E48",
+      "fontSize": 24
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E8D9E0"
+              }
+            },
+            "radius": 8,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 8,
+            "left": 14,
+            "right": 14
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#EEE6EA"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#22202A"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#22202A"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

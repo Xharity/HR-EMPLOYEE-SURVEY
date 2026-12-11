@@ -1,0 +1,75 @@
+// DAX measures in the HR Employee Survey semantic model (table: Answers)
+
+[Answers] =
+    COUNTROWS ( Answers )
+
+[Scored Answers] =
+    CALCULATE ( [Answers], Responses[Is Answered] = TRUE () )
+
+[Favourable Answers] =
+    CALCULATE ( [Answers], Responses[Is Favourable] = TRUE () )
+
+[Favourable %] =
+    DIVIDE ( [Favourable Answers], [Scored Answers] )
+
+[Strongly Agree %] =
+    DIVIDE ( CALCULATE ( [Answers], Responses[Response] = 4 ), [Scored Answers] )
+
+[Unfavourable %] =
+    DIVIDE ( [Scored Answers] - [Favourable Answers], [Scored Answers] )
+
+[Not Applicable %] =
+    DIVIDE ( CALCULATE ( [Answers], Responses[Is Answered] = FALSE () ), CALCULATE ( [Answers], REMOVEFILTERS ( Responses ) ) )
+
+[Share of Scored Answers] =
+    DIVIDE ( [Answers], CALCULATE ( [Scored Answers], REMOVEFILTERS ( Responses ) ) )
+
+[Respondents] =
+    MAXX ( VALUES ( Questions[Question Key] ), CALCULATE ( [Answers], REMOVEFILTERS ( Responses ) ) )
+
+[Share of Respondents] =
+    DIVIDE ( [Respondents], CALCULATE ( [Respondents], REMOVEFILTERS ( Departments ), REMOVEFILTERS ( Roles ) ) )
+
+[County Favourable %] =
+    CALCULATE ( [Favourable %], REMOVEFILTERS ( Departments ), REMOVEFILTERS ( Roles ) )
+
+[Gap to County] =
+    ( [Favourable %] - [County Favourable %] ) * 100
+
+[Sheriff Favourable %] =
+    CALCULATE ( [Favourable %], REMOVEFILTERS ( Departments ), Departments[Department] = "Sheriff's Department" )
+
+[Other Departments Favourable %] =
+    CALCULATE ( [Favourable %], REMOVEFILTERS ( Departments ), Departments[Department] <> "Sheriff's Department" )
+
+[Sheriff Gap] =
+    ( [Sheriff Favourable %] - [Other Departments Favourable %] ) * 100
+
+[Sheriff Respondents] =
+    CALCULATE ( [Respondents], Departments[Department] = "Sheriff's Department" )
+
+[Sheriff Share of Unfavourable] =
+    DIVIDE ( CALCULATE ( [Scored Answers] - [Favourable Answers], Departments[Department] = "Sheriff's Department" ), CALCULATE ( [Scored Answers] - [Favourable Answers], REMOVEFILTERS ( Departments ) ) )
+
+[Lowest Question %] =
+    MINX ( VALUES ( Questions[Theme] ), [Favourable %] )
+
+[Lowest Question] =
+    VAR Scores = ADDCOLUMNS ( VALUES ( Questions[Theme] ), "@Fav", [Favourable %] )
+    RETURN MAXX ( TOPN ( 1, Scores, [@Fav], ASC ), Questions[Theme] )
+
+[Highest Question %] =
+    MAXX ( VALUES ( Questions[Theme] ), [Favourable %] )
+
+[Highest Question] =
+    VAR Scores = ADDCOLUMNS ( VALUES ( Questions[Theme] ), "@Fav", [Favourable %] )
+    RETURN MAXX ( TOPN ( 1, Scores, [@Fav], DESC ), Questions[Theme] )
+
+[Recognition %] =
+    CALCULATE ( [Favourable %], Questions[Question Key] = 3 )
+
+[Job Satisfaction %] =
+    CALCULATE ( [Favourable %], Questions[Question Key] = 10 )
+
+[Learning and Growth %] =
+    CALCULATE ( [Favourable %], Questions[Question Key] = 7 )

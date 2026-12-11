@@ -1,0 +1,68 @@
+table Departments
+	lineageTag: fc1990ef-8ab3-4b5f-96eb-2c63bde1ad5c
+
+	column Department
+		dataType: string
+		lineageTag: 288e1764-6575-4e75-a957-bd4119c0abfb
+		summarizeBy: none
+		sourceColumn: Department
+		sortByColumn: 'Favourable Rank'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Favourable Rank'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2301fe42-34ba-48c8-9d67-02eccaaeb7d9
+		summarizeBy: none
+		sourceColumn: Favourable Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Group'
+		dataType: string
+		lineageTag: 578fe2d4-07f8-49f9-9da8-8f3a1476c137
+		summarizeBy: none
+		sourceColumn: Department Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estimated Respondents'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5d2c1f0e-8b7a-4e3c-9a61-3f2b7c4d9e01
+		summarizeBy: none
+		sourceColumn: Estimated Respondents
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Label'
+		dataType: string
+		lineageTag: 7a4e9c22-1b5d-4f86-b0d3-6e8f2a9c5b17
+		summarizeBy: none
+		sourceColumn: Department Label
+		sortByColumn: 'Favourable Rank'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Departments = m
+		mode: import
+		source =
+				let
+				    Scores = Table.Group(Answers, {"Department"}, {{"Favourable", each List.Count(List.Select([Response], each _ >= 3)), Int64.Type}, {"Scored", each List.Count(List.Select([Response], each _ >= 1)), Int64.Type}}),
+				    Shares = Table.AddColumn(Scores, "Share", each [Favourable] / [Scored], type number),
+				    Sorted = Table.Sort(Shares, {{"Share", Order.Descending}}),
+				    Ranked = Table.AddIndexColumn(Sorted, "Favourable Rank", 1, 1, Int64.Type),
+				    Kept = Table.SelectColumns(Ranked, {"Department", "Favourable Rank"}),
+				    Grouped = Table.AddColumn(Kept, "Department Group", each if [Department] = "Sheriff's Department" then "Sheriff's Department" else "Other departments", type text),
+				    PerQuestion = Table.Group(Answers, {"Department", "Question Key"}, {"Answers", each Table.RowCount(_), Int64.Type}),
+				    Estimated = Table.Group(PerQuestion, {"Department"}, {"Estimated Respondents", each List.Max([Answers]), Int64.Type}),
+				    WithCounts = Table.NestedJoin(Grouped, {"Department"}, Estimated, {"Department"}, "Counts", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(WithCounts, "Counts", {"Estimated Respondents"}),
+				    Label = Table.AddColumn(Expanded, "Department Label", each [Department] & " (" & Text.From([Estimated Respondents]) & ")", type text)
+				in
+				    Label
+
+	annotation PBI_ResultType = Table
+

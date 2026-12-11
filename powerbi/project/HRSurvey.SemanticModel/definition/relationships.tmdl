@@ -1,0 +1,16 @@
+relationship 6eaa57dd-c9cb-493e-ae29-04595541489e
+	fromColumn: Answers.'Question Key'
+	toColumn: Questions.'Question Key'
+
+relationship 60366a7a-87b2-49ef-999f-688c96d7a6b6
+	fromColumn: Answers.Department
+	toColumn: Departments.Department
+
+relationship 10f607db-523c-47fa-891d-b0932b24672d
+	fromColumn: Answers.Role
+	toColumn: Roles.Role
+
+relationship 9a973020-073c-4d9c-baa3-26962af5838d
+	fromColumn: Answers.Response
+	toColumn: Responses.Response
+

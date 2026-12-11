@@ -1,0 +1,191 @@
+table Answers
+	lineageTag: d76c3b71-9dcd-43db-a284-dd296d460236
+
+	measure Answers = COUNTROWS ( Answers )
+		formatString: #,0
+		displayFolder: Survey
+		lineageTag: 2a2894a3-294a-49fd-a34a-6de5e9ca6d5d
+
+	measure 'Scored Answers' = CALCULATE ( [Answers], Responses[Is Answered] = TRUE () )
+		formatString: #,0
+		displayFolder: Survey
+		lineageTag: 1a92f40c-be48-41ff-8d97-8f4ad45d6c7f
+
+	measure 'Favourable Answers' = CALCULATE ( [Answers], Responses[Is Favourable] = TRUE () )
+		formatString: #,0
+		displayFolder: Survey
+		lineageTag: 4b4fcd09-8c3f-4bd3-b760-9f2aac7d2eae
+
+	measure 'Favourable %' = DIVIDE ( [Favourable Answers], [Scored Answers] )
+		formatString: 0%
+		displayFolder: Survey
+		lineageTag: ae2d7a87-d39a-4877-88da-cb130d0e462b
+
+	measure 'Strongly Agree %' = DIVIDE ( CALCULATE ( [Answers], Responses[Response] = 4 ), [Scored Answers] )
+		formatString: 0%
+		displayFolder: Survey
+		lineageTag: 9a3560ce-3315-423a-9d36-24ca779f57ab
+
+	measure 'Unfavourable %' = DIVIDE ( [Scored Answers] - [Favourable Answers], [Scored Answers] )
+		formatString: 0%
+		displayFolder: Survey
+		lineageTag: a361bcdd-70dd-42df-a29f-d807ea3c11c7
+
+	measure 'Not Applicable %' = DIVIDE ( CALCULATE ( [Answers], Responses[Is Answered] = FALSE () ), CALCULATE ( [Answers], REMOVEFILTERS ( Responses ) ) )
+		formatString: 0.0%
+		displayFolder: Survey
+		lineageTag: f5ee12fc-d548-4910-b516-f859ff93067d
+
+	measure 'Share of Scored Answers' = DIVIDE ( [Answers], CALCULATE ( [Scored Answers], REMOVEFILTERS ( Responses ) ) )
+		formatString: 0%
+		displayFolder: Survey
+		lineageTag: ab29e7a4-564a-46c6-86d1-e1ab47b5c8a2
+
+	measure Respondents = MAXX ( VALUES ( Questions[Question Key] ), CALCULATE ( [Answers], REMOVEFILTERS ( Responses ) ) )
+		formatString: #,0
+		displayFolder: Survey
+		lineageTag: b1a9b11f-653f-4305-8cd5-e6b45f73964e
+
+	measure 'Share of Respondents' = DIVIDE ( [Respondents], CALCULATE ( [Respondents], REMOVEFILTERS ( Departments ), REMOVEFILTERS ( Roles ) ) )
+		formatString: 0%
+		displayFolder: Survey
+		lineageTag: 3e388aaa-384d-4c28-bbcc-77f91cd4f26f
+
+	measure 'County Favourable %' = CALCULATE ( [Favourable %], REMOVEFILTERS ( Departments ), REMOVEFILTERS ( Roles ) )
+		formatString: 0%
+		displayFolder: Comparison
+		lineageTag: 78724c09-714d-4eed-b6ca-0230fbaca105
+
+	measure 'Gap to County' = ( [Favourable %] - [County Favourable %] ) * 100
+		formatString: +0;−0;0
+		displayFolder: Comparison
+		lineageTag: 38b26032-8ad7-4803-a5ca-b0851da39da2
+
+	measure 'Sheriff Favourable %' = CALCULATE ( [Favourable %], REMOVEFILTERS ( Departments ), Departments[Department] = "Sheriff's Department" )
+		formatString: 0%
+		displayFolder: Comparison
+		lineageTag: e73bd9f9-4864-41d1-b911-f40576ae435d
+
+	measure 'Other Departments Favourable %' = CALCULATE ( [Favourable %], REMOVEFILTERS ( Departments ), Departments[Department] <> "Sheriff's Department" )
+		formatString: 0%
+		displayFolder: Comparison
+		lineageTag: 053d6484-0142-4b05-87be-c86622ee433b
+
+	measure 'Sheriff Gap' = ( [Sheriff Favourable %] - [Other Departments Favourable %] ) * 100
+		formatString: +0;−0;0
+		displayFolder: Comparison
+		lineageTag: 3a9a8932-e284-43da-81a6-9c9a895f1acb
+
+	measure 'Sheriff Respondents' = CALCULATE ( [Respondents], Departments[Department] = "Sheriff's Department" )
+		formatString: #,0
+		displayFolder: Comparison
+		lineageTag: d4a70a1d-2b92-4e4e-815c-3a7b31e05214
+
+	measure 'Sheriff Share of Unfavourable' = DIVIDE ( CALCULATE ( [Scored Answers] - [Favourable Answers], Departments[Department] = "Sheriff's Department" ), CALCULATE ( [Scored Answers] - [Favourable Answers], REMOVEFILTERS ( Departments ) ) )
+		formatString: 0%
+		displayFolder: Comparison
+		lineageTag: 6d3f7c23-66b4-4a0a-bf39-af56cf9ad3f9
+
+	measure 'Lowest Question %' = MINX ( VALUES ( Questions[Theme] ), [Favourable %] )
+		formatString: 0%
+		displayFolder: Comparison
+		lineageTag: b189fa2d-5e3b-491f-a7d9-397d94d5828f
+
+	measure 'Lowest Question' =
+			VAR Scores = ADDCOLUMNS ( VALUES ( Questions[Theme] ), "@Fav", [Favourable %] )
+			RETURN MAXX ( TOPN ( 1, Scores, [@Fav], ASC ), Questions[Theme] )
+		displayFolder: Comparison
+		lineageTag: 46449750-0dbe-4094-82af-3f2ad27f7d2c
+
+	measure 'Highest Question %' = MAXX ( VALUES ( Questions[Theme] ), [Favourable %] )
+		formatString: 0%
+		displayFolder: Comparison
+		lineageTag: e469fb6c-2cc9-4214-95e5-590e139afe74
+
+	measure 'Highest Question' =
+			VAR Scores = ADDCOLUMNS ( VALUES ( Questions[Theme] ), "@Fav", [Favourable %] )
+			RETURN MAXX ( TOPN ( 1, Scores, [@Fav], DESC ), Questions[Theme] )
+		displayFolder: Comparison
+		lineageTag: 385550d4-b2a4-48cf-b375-950595c88c68
+
+	measure 'Recognition %' = CALCULATE ( [Favourable %], Questions[Question Key] = 3 )
+		formatString: 0%
+		displayFolder: Questions
+		lineageTag: f64f8dfd-a142-47ac-a33c-11f6943b8c46
+
+	measure 'Job Satisfaction %' = CALCULATE ( [Favourable %], Questions[Question Key] = 10 )
+		formatString: 0%
+		displayFolder: Questions
+		lineageTag: c6e3c7e4-65a8-4c2b-add2-a93dee7dcd59
+
+	measure 'Learning and Growth %' = CALCULATE ( [Favourable %], Questions[Question Key] = 7 )
+		formatString: 0%
+		displayFolder: Questions
+		lineageTag: a19e452b-2d69-453c-af99-63a844e0a4ed
+
+	column 'Response ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a137fd0f-dbb9-44cc-a77a-0668d61a36ff
+		summarizeBy: none
+		sourceColumn: Response ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		isHidden
+		lineageTag: e0f579c5-3f51-4bea-86d6-8fe18b4ad08b
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		isHidden
+		lineageTag: 7187d50a-f93f-4ff9-88df-974aa290b5a2
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Question Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50180001-1051-478f-9307-6741794a5b02
+		summarizeBy: none
+		sourceColumn: Question Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Response
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 13ac7021-799b-4dc3-8bcc-33f7451b15e1
+		summarizeBy: none
+		sourceColumn: Response
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Answers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "HR Employee Survey Responses.xlsx"), null, true),
+				    Sheet = Source{[Item = "HR Survey Reponses", Kind = "Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Response ID", Int64.Type}, {"Status", type text}, {"Department", type text}, {"Director", Int64.Type}, {"Manager", Int64.Type}, {"Supervisor", Int64.Type}, {"Staff", Int64.Type}, {"Question", type text}, {"Response", Int64.Type}, {"Response Text", type text}}),
+				    Trimmed = Table.TransformColumns(Typed, {{"Status", Text.Trim, type text}, {"Department", Text.Trim, type text}, {"Question", Text.Trim, type text}, {"Response Text", each if _ = null then null else Text.Trim(_), type text}}),
+				    RemovedDuplicates = Table.Distinct(Trimmed),
+				    CompleteOnly = Table.SelectRows(RemovedDuplicates, each [Status] = "Complete" and [Response] <> null),
+				    QuestionKey = Table.AddColumn(CompleteOnly, "Question Key", each Number.From(Text.BeforeDelimiter([Question], ".")), Int64.Type),
+				    Role = Table.AddColumn(QuestionKey, "Role", each if [Director] = 1 then "Director" else if [Manager] = 1 then "Manager" else if [Supervisor] = 1 then "Supervisor" else if [Staff] = 1 then "Staff" else "Role not given", type text),
+				    Kept = Table.SelectColumns(Role, {"Response ID", "Department", "Role", "Question Key", "Response"})
+				in
+				    Kept
+
+	annotation PBI_ResultType = Table
+

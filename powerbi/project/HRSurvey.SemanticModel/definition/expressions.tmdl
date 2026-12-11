@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\BUSINESS-ANALSYT\Downloads\CY DATA\employee survey\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 95f21e13-2632-4c0d-810d-1cd57dcd4a65
+
+	annotation PBI_ResultType = Text
+

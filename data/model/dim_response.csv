@@ -1,0 +1,6 @@
+response_value,response_text,is_answered,is_favourable,sentiment
+0,Not Applicable,false,false,Not applicable
+1,Strongly Disagree,true,false,Unfavourable
+2,Disagree,true,false,Unfavourable
+3,Agree,true,true,Favourable
+4,Strongly Agree,true,true,Favourable

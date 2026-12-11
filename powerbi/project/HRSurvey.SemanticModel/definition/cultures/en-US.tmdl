@@ -1,0 +1,53 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "answers.sheriff_favourable_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Answers",
+			          "ConceptualProperty": "Sheriff Favourable %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sheriff's Department": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "answers.other_departments_favourable_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Answers",
+			          "ConceptualProperty": "Other Departments Favourable %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "All other departments": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+
